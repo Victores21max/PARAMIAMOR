@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to top, #ffe6f0, #fff);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.container {
+  z-index: 1;
+  position: relative;
+  padding: 20px;
+  max-width: 90%;
+}
+
+h1 {
+  color: #d6336c;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+/* Tulipanes */
+.tulip {
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  height: 90px;
+  background: transparent;
+  animation: float 6s linear infinite;
+}
+
+.tulip .stem {
+  width: 5px;
+  height: 60px;
+  background: green;
+  margin: 0 auto;
+}
+
+.tulip .flower {
+  width: 30px;
+  height: 30px;
+  background: #ff5e99;
+  border-radius: 50% 50% 0 0;
+  margin: 0 auto;
+  position: relative;
+  top: -10px;
+}
+
+.tulip .flower::before,
+.tulip .flower::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #ff5e99;
+  border-radius: 50% 50% 0 0;
+}
+
+.tulip .flower::before {
+  transform: rotate(-30deg);
+  left: -15px;
+}
+
+.tulip .flower::after {
+  transform: rotate(30deg);
+  right: -15px;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.7;
+  }
+}
+
+/* Posición y retraso de los tulipanes */
+.tulip:nth-child(2) { left: 10%; animation-delay: 0s; }
+.tulip:nth-child(3) { left: 25%; animation-delay: 1s; }
+.tulip:nth-child(4) { left: 45%; animation-delay: 2s; }
+.tulip:nth-child(5) { left: 65%; animation-delay: 3s; }
+.tulip:nth-child(6) { left: 80%; animation-delay: 4s; }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.5em;
+  }
+
+  p {
+    font-size: 1em;
+  }
+
+  .tulip {
+    width: 40px;
+    height: 70px;
+  }
+
+  .tulip .flower,
+  .tulip .flower::before,
+  .tulip .flower::after {
+    width: 25px;
+    height: 25px;
+  }
+
+  .tulip .flower::before {
+    left: -12px;
+  }
+
+  .tulip .flower::after {
+    right: -12px;
+  }
+
+  .tulip .stem {
+    height: 50px;
+  }
+}
